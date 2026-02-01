@@ -1,0 +1,134 @@
+echo "# vlt" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/proxyerror999-sketch/vlt.git
+git push -u origin main
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ff4e8a, #ff9a9e);
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+        color: white;
+        overflow: hidden;
+    }
+
+    .container {
+        position: relative;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 3em;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    p {
+        font-size: 1.3em;
+        margin: 15px 0;
+        animation: fadeIn 3s ease-in-out;
+    }
+
+    .buttons {
+        margin-top: 30px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: #ffffff;
+        color: #ff4e8a;
+        font-weight: bold;
+    }
+
+    #noBtn {
+        background-color: #ff1e56;
+        color: white;
+        position: absolute;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    .heart {
+        position: fixed;
+        color: red;
+        animation: floatUp 4s linear infinite;
+        font-size: 20px;
+    }
+
+    @keyframes floatUp {
+        0% {transform: translateY(0); opacity: 1;}
+        100% {transform: translateY(-100vh); opacity: 0;}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hey My Love ❤️</h1>
+    <p>You make my world brighter every single day ✨</p>
+    <p>I have something important to ask you...</p>
+
+    <h1>Will You Be My Valentine? 💖</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">YES 💍</button>
+        <button id="noBtn">NO 😈</button>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+        noBtn.style.top = Math.random() * window.innerHeight + "px";
+        noBtn.style.left = Math.random() * window.innerWidth + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = "<h1 style='margin-top:20%; font-size:3em;'>YAYYY!!! 💖💖💖<br>Best Valentine Ever 🥰</h1>";
+        startHearts();
+    });
+
+    function startHearts() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }, 200);
+    }
+</script>
+
+</body>
+</html>
